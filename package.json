@@ -1,0 +1,15 @@
+{
+  "name": "frameboost-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FrameBoost AI — video FPS va sifatini yaxshilash (HTML/CSS/JS)",
+  "scripts": {
+    "postinstall": "node scripts/vendor-ffmpeg.mjs",
+    "vendor": "node scripts/vendor-ffmpeg.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.12.6",
+    "@ffmpeg/ffmpeg": "0.12.10",
+    "@ffmpeg/util": "0.12.1"
+  }
+}

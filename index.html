@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameBoost AI — Video FPS va sifatini yaxshilash</title>
+  <meta name="description" content="Videoning FPS ko‘rsatkichini oshiring va tasvir sifatini yaxshilang. Hammasi brauzeringizda bajariladi.">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M24 19l22 13-22 13z' fill='%237d9dff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio">Asosiy qismga o‘tish</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>FrameBoost <span>AI</span></a>
+      <nav class="nav-links" aria-label="Asosiy navigatsiya">
+        <a href="#features">Imkoniyatlar</a>
+        <a href="#studio">Studiya</a>
+        <a href="#how">Qanday ishlaydi</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#studio">Video yuklash</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">FPS Booster · Quality Enhancer</p>
+          <h1>Videongizni ravonroq va aniqroq qiling</h1>
+          <p class="lead">Videoning kadr tezligini (FPS) oshiring va tasvir sifatini yaxshilang. Hammasi brauzeringizda bajariladi — video serverga yuklanmaydi.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#studio">Boshlash</a>
+            <a class="btn btn-ghost btn-lg" href="#how">Qanday ishlaydi</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>24 → 48</strong><span>FPS</span></li>
+            <li><strong>720p → 1080p</strong><span>Aniqlik</span></li>
+            <li><strong>300 MB</strong><span>Gacha fayl</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="frame-strip">
+            <div class="frame frame-a"></div>
+            <div class="frame frame-gen"></div>
+            <div class="frame frame-b"></div>
+          </div>
+          <p class="fps-badge"><span>30</span> → <span>60</span> FPS</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="section studio">
+      <div class="container">
+        <header class="section-head">
+          <h2>Video studiyasi</h2>
+          <p>Videoni yuklang, rejimni tanlang va natijani solishtirib yuklab oling.</p>
+        </header>
+
+        <div class="studio-grid">
+          <div class="studio-main">
+
+            <article class="card" id="stepUpload">
+              <h3><span class="step-no">1</span> Videoni yuklang</h3>
+              <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Video faylni tanlash yoki shu yerga tashlash">
+                <span class="dropzone-icon" aria-hidden="true">⬆</span>
+                <strong>Faylni shu yerga tashlang</strong>
+                <span class="muted">yoki bosib tanlang · MP4, MOV, WebM · 300 MB gacha</span>
+              </div>
+              <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+              <p id="uploadError" class="alert alert-error" role="alert" hidden></p>
+            </article>
+
+            <article class="card file-card" id="fileCard" hidden>
+              <div class="file-card-head">
+                <div class="file-title">
+                  <h3 id="fileName" class="file-name"></h3>
+                  <span class="muted" id="fileSize"></span>
+                </div>
+                <button id="clearFileBtn" class="btn btn-ghost btn-sm" type="button">Boshqa video</button>
+              </div>
+              <div class="file-body">
+                <video id="previewVideo" class="preview-video" controls playsinline preload="metadata"></video>
+                <dl class="info-list">
+                  <div><dt>Davomiylik</dt><dd id="fileDuration">—</dd></div>
+                  <div><dt>Ruxsat (resolution)</dt><dd id="fileRes">—</dd></div>
+                  <div><dt>Kadr tezligi (FPS)</dt><dd id="fileFps">—</dd></div>
+                </dl>
+                <p class="muted small" id="fileFpsNote"></p>
+              </div>
+            </article>
+
+            <article class="card" id="stepSettings">
+              <h3><span class="step-no">2</span> Rejim</h3>
+              <fieldset id="settingsForm" class="settings-form">
+                <legend class="visually-hidden">Qayta ishlash rejimi</legend>
+                <div class="mode-grid">
+                  <label class="mode-card is-selected">
+                    <input type="radio" name="mode" value="fps" checked>
+                    <span class="mode-body">
+                      <strong>FPS Booster</strong>
+                      <small>Kadrlar orasiga yangi kadrlar qo‘shib, harakatni silliqlaydi</small>
+                    </span>
+                  </label>
+                  <label class="mode-card">
+                    <input type="radio" name="mode" value="quality">
+                    <span class="mode-body">
+                      <strong>Quality Enhancer</strong>
+                      <small>Shovqin, aniqlik va siqish izlarini yaxshilaydi</small>
+                    </span>
+                  </label>
+                  <label class="mode-card">
+                    <input type="radio" name="mode" value="combined">
+                    <span class="mode-body">
+                      <strong>Combined</strong>
+                      <small>Ikkala yaxshilanishni bitta MP4 faylga birlashtiradi</small>
+                    </span>
+                  </label>
+                </div>
+
+                <h3 class="section-sub"><span class="step-no">3</span> Sozlamalar</h3>
+
+                <div id="fpsGroup" class="setting-group">
+                  <label for="targetFps" class="field-label">Maqsadli FPS</label>
+                  <select id="targetFps" class="select"></select>
+                  <p class="muted small" id="targetFpsHint"></p>
+                </div>
+
+                <div id="qualityGroup" class="setting-group" hidden>
+                  <label for="targetRes" class="field-label">Maqsadli o‘lcham (resolution)</label>
+                  <select id="targetRes" class="select">
+                    <option value="keep">Asl o‘lcham</option>
+                    <option value="720">720p</option>
+                    <option value="1080">1080p</option>
+                    <option value="2x">2× kattalashtirish</option>
+                  </select>
+                  <div class="checks">
+                    <label class="check"><input type="checkbox" id="optDenoise"> Shovqinni kamaytirish</label>
+                    <label class="check"><input type="checkbox" id="optSharpen"> Aniqlashtirish</label>
+                    <label class="check"><input type="checkbox" id="optArtifacts"> Siqish artefaktlarini kamaytirish</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <ul id="planErrors" class="plan-list plan-errors" hidden></ul>
+              <ul id="planWarnings" class="plan-list plan-warnings" hidden></ul>
+
+              <div class="actions">
+                <button id="startBtn" class="btn btn-primary btn-lg" type="button" disabled>Qayta ishlashni boshlash</button>
+                <p class="muted small" id="startHint" aria-live="polite"></p>
+              </div>
+            </article>
+
+            <article class="card" id="progressCard" hidden>
+              <h3>Jarayon</h3>
+              <div class="progress-head">
+                <span class="progress-percent" id="progressPercent">0%</span>
+                <span class="muted small" id="progressElapsed">Vaqt: 0:00</span>
+              </div>
+              <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Qayta ishlash progressi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar" id="progressBar"></div>
+              </div>
+              <ol id="progressStages" class="stages"></ol>
+              <p class="muted small">Qayta ishlash brauzeringizda bajarilmoqda. Jarayon tugaguncha sahifani yopmang.</p>
+
+              <div id="processError" class="alert alert-error" role="alert" hidden>
+                <p id="processErrorMsg"></p>
+                <details>
+                  <summary>Texnik tafsilotlar</summary>
+                  <pre id="processErrorDetails"></pre>
+                </details>
+              </div>
+
+              <div class="actions">
+                <button id="cancelBtn" class="btn btn-ghost" type="button">Bekor qilish</button>
+                <button id="closeProgressBtn" class="btn btn-ghost" type="button" hidden>Yopish</button>
+              </div>
+            </article>
+
+            <article class="card" id="resultCard" hidden>
+              <h3>Natija</h3>
+              <p class="muted small">Original va yangi videoni sinxron tomosha qiling. Ovoz bir vaqtning o‘zida faqat bittasida eshitiladi.</p>
+
+              <div class="compare">
+                <figure>
+                  <figcaption>Original</figcaption>
+                  <video id="origVideo" playsinline preload="metadata"></video>
+                </figure>
+                <figure>
+                  <figcaption>Yaxshilangan</figcaption>
+                  <video id="enhVideo" playsinline preload="metadata" muted></video>
+                </figure>
+              </div>
+
+              <div class="player-controls">
+                <button id="playToggle" class="btn btn-ghost btn-sm" type="button">▶ Ijro etish</button>
+                <input type="range" id="seek" min="0" max="0" step="0.01" value="0" aria-label="Video vaqti">
+                <span class="mono small" id="timeLabel">0:00 / 0:00</span>
+                <button id="audioToggle" class="btn btn-ghost btn-sm" type="button">Ovoz: Original</button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="meta-table">
+                  <thead>
+                    <tr><th scope="col">Ko‘rsatkich</th><th scope="col">Original</th><th scope="col">Yangi</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Ruxsat</th><td id="metaOrigRes">—</td><td id="metaNewRes">—</td></tr>
+                    <tr><th scope="row">FPS</th><td id="metaOrigFps">—</td><td id="metaNewFps">—</td></tr>
+                    <tr><th scope="row">Davomiylik</th><td id="metaOrigDur">—</td><td id="metaNewDur">—</td></tr>
+                    <tr><th scope="row">Hajm</th><td id="metaOrigSize">—</td><td id="metaNewSize">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="actions">
+                <a id="downloadBtn" class="btn btn-primary btn-lg" href="#" download hidden>MP4 yuklab olish</a>
+                <button id="newVideoBtn" class="btn btn-ghost" type="button">Yangi video</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="studio-side">
+            <div class="card tips">
+              <h3>Muhim eslatmalar</h3>
+              <ul>
+                <li>Uzun va katta videolar uchun jarayon ancha uzoq davom etadi.</li>
+                <li>FPS oshirish harakat kompensatsiyali klassik interpolyatsiya (FFmpeg) bilan bajariladi. Neyron tarmoq (RIFE) brauzerda ishlamaydi.</li>
+                <li>Birinchi ishga tushirishda FFmpeg motori (taxminan 30 MB) yuklanadi.</li>
+                <li>Brauzer xotirasi cheklangan: 1080p dan yuqori chiqish va 120 FPS sekin bo‘ladi.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Imkoniyatlar</h2>
+          <p>Uchta rejim — har bir ehtiyojga mos.</p>
+        </header>
+        <div class="feature-grid">
+          <article class="card feature">
+            <h3>FPS Booster</h3>
+            <p>24 → 48, 25 → 50, 30 → 60 FPS. Kadrlar orasida harakat asosida yangi kadrlar hisoblanadi, shuning uchun harakat silliqroq ko‘rinadi.</p>
+          </article>
+          <article class="card feature">
+            <h3>Quality Enhancer</h3>
+            <p>Shovqinni kamaytirish, aniqlashtirish, siqish izlarini yumshatish va 2× kattalashtirish. Proporsiyalar saqlanadi.</p>
+          </article>
+          <article class="card feature">
+            <h3>Combined</h3>
+            <p>FPS va sifatni bitta jarayonda qo‘llang va tayyor MP4 faylni yuklab oling. Audio saqlanadi (AAC formatida qayta kodlanadi).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Qanday ishlaydi</h2>
+          <p>To‘rt qadam — bir necha daqiqada tayyor natija.</p>
+        </header>
+        <ol class="steps">
+          <li class="card"><span class="step-no">1</span><h3>Videoni yuklang</h3><p>MP4, MOV yoki WebM formatidagi fayl (300 MB gacha).</p></li>
+          <li class="card"><span class="step-no">2</span><h3>Rejimni tanlang</h3><p>FPS, sifat yoki ikkalasini birga.</p></li>
+          <li class="card"><span class="step-no">3</span><h3>Sozlang</h3><p>Maqsadli FPS va o‘lchamni tanlang. Xatolar darhol ko‘rsatiladi.</p></li>
+          <li class="card"><span class="step-no">4</span><h3>Yuklab oling</h3><p>Original bilan solishtiring va MP4 faylni yuklab oling.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 FrameBoost AI</span>
+      <span class="muted small">Qayta ishlash FFmpeg (WebAssembly) orqali brauzerda bajariladi.</span>
+    </div>
+  </footer>
+
+  <p id="statusLive" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <script src="js/mp4-probe.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/processor.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/compare.js"></script>
+</body>
+</html>

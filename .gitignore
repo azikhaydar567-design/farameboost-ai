@@ -1,0 +1,3 @@
+node_modules/
+vendor/ffmpeg/
+.DS_Store
